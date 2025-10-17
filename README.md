@@ -1,4 +1,4 @@
-# AI-Powered Study Companion -  MVP
+# AI-Powered Study Companion - Edumentor  (MVP) Lightweight Prototype
 
 ## Features Implemented
 - ✅ Text Summarization (Extractive + Abstractive)
