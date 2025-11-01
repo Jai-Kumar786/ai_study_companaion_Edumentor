@@ -7,14 +7,191 @@ import plotly.express as px
 import pandas as pd
 from datetime import datetime
 import numpy as np
+import time
 
-# Enhanced Streamlit Configuration
+# Enhanced Streamlit Configuration with Custom Theme
 st.set_page_config(
-    page_title="AI Study Companion",
+    page_title="AI Study Companion - Edumentor",
     page_icon="🧠",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="expanded",
+    menu_items={
+        'Get Help': 'https://github.com/edumentor/help',
+        'Report a bug': 'https://github.com/edumentor/issues',
+        'About': '# AI Study Companion v3.0\nYour intelligent learning partner!'
+    }
 )
+
+# Custom CSS for better UI/UX
+st.markdown("""
+<style>
+    /* Main theme colors */
+    :root {
+        --primary-color: #1f77b4;
+        --secondary-color: #ff7f0e;
+        --success-color: #2ca02c;
+        --warning-color: #ff9800;
+        --error-color: #d62728;
+        --background-color: #f8f9fa;
+    }
+    
+    /* Improve button styling */
+    .stButton>button {
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .stButton>button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    /* Improve metric cards */
+    [data-testid="stMetricValue"] {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    
+    /* Better expander styling */
+    .streamlit-expanderHeader {
+        background-color: #f0f2f6;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+    
+    /* Improve text area */
+    .stTextArea textarea {
+        border-radius: 8px;
+        border: 2px solid #e0e0e0;
+    }
+    
+    .stTextArea textarea:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(31, 119, 180, 0.2);
+    }
+    
+    /* Success message styling */
+    .success-message {
+        padding: 1rem;
+        border-radius: 8px;
+        background-color: #d4edda;
+        border-left: 4px solid #28a745;
+        margin: 1rem 0;
+    }
+    
+    /* Error message styling */
+    .error-message {
+        padding: 1rem;
+        border-radius: 8px;
+        background-color: #f8d7da;
+        border-left: 4px solid #dc3545;
+        margin: 1rem 0;
+    }
+    
+    /* Info message styling */
+    .info-message {
+        padding: 1rem;
+        border-radius: 8px;
+        background-color: #d1ecf1;
+        border-left: 4px solid #17a2b8;
+        margin: 1rem 0;
+    }
+    
+    /* Loading animation */
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+    
+    .loading {
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+    
+    /* Card styling */
+    .custom-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin: 1rem 0;
+    }
+    
+    /* Progress bar styling */
+    .stProgress > div > div > div {
+        background-color: var(--primary-color);
+    }
+    
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        [data-testid="stMetricValue"] {
+            font-size: 1.5rem;
+        }
+        
+        .stButton>button {
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+        }
+        
+        h2 {
+            font-size: 1.4rem;
+        }
+        
+        .stTextArea textarea {
+            font-size: 0.9rem;
+        }
+    }
+    
+    /* Keyboard shortcut hint */
+    .shortcut-hint {
+        font-size: 0.8rem;
+        color: #666;
+        font-style: italic;
+        margin-left: 0.5rem;
+    }
+    
+    /* Export button styling */
+    .export-button {
+        background-color: var(--success-color);
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .export-button:hover {
+        background-color: #228b22;
+        transform: translateY(-2px);
+    }
+</style>
+""", unsafe_allow_html=True)
+
+# Keyboard shortcuts handler
+st.markdown("""
+<script>
+document.addEventListener('keydown', function(e) {
+    // Ctrl+Enter: Submit analysis
+    if (e.ctrlKey && e.key === 'Enter') {
+        const analyzeButton = document.querySelector('[data-testid="baseButton-primary"]');
+        if (analyzeButton) analyzeButton.click();
+    }
+    
+    // Ctrl+E: Export data
+    if (e.ctrlKey && e.key === 'e') {
+        e.preventDefault();
+        const exportButton = document.querySelector('.export-button');
+        if (exportButton) exportButton.click();
+    }
+});
+</script>
+""", unsafe_allow_html=True)
 
 
 class AdvancedStudyCompanionUI:
